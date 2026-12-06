@@ -1,11 +1,3 @@
----
-const stats = {
-  todayViews: "--",
-  weekViews: "--",
-  comments: "--",
-};
----
-
 <aside class="aside-column">
   <section class="sidebar-card card">
     <h3>关于我</h3>
@@ -26,17 +18,17 @@ const stats = {
     <div class="stats-grid">
       <div class="stat-item">
         <div class="stat-label">今日访问量</div>
-        <div class="stat-value">{stats.todayViews}</div>
+        <div class="stat-value" data-site-stat="todayViews" aria-live="polite">--</div>
       </div>
 
       <div class="stat-item">
         <div class="stat-label">近 7 天阅读量</div>
-        <div class="stat-value">{stats.weekViews}</div>
+        <div class="stat-value" data-site-stat="weekViews" aria-live="polite">--</div>
       </div>
 
       <div class="stat-item">
         <div class="stat-label">评论量</div>
-        <div class="stat-value">{stats.comments}</div>
+        <div class="stat-value">--</div>
       </div>
     </div>
   </section>

@@ -98,5 +98,70 @@ const currentPath = Astro.url.pathname;
       }
     </script>
 
+    <script is:inline>
+      (() => {
+        const endpoint = "/api/stats";
+        const path = window.location.pathname;
+
+        if (path.startsWith("/api/")) return;
+
+        const storageKey = `labj:viewed:${path}`;
+        let alreadyCounted = false;
+
+        try {
+          alreadyCounted = window.sessionStorage.getItem(storageKey) === "1";
+        } catch {}
+
+        const updateStats = (stats) => {
+          document.querySelectorAll("[data-site-stat]").forEach((node) => {
+            const key = node.getAttribute("data-site-stat");
+            const value = Number(stats?.[key]);
+
+            if (!Number.isFinite(value)) return;
+
+            node.textContent = new Intl.NumberFormat("zh-CN").format(value);
+          });
+        };
+
+        const loadStats = async () => {
+          try {
+            const response = await fetch(
+              endpoint,
+              alreadyCounted
+                ? {
+                    headers: { Accept: "application/json" },
+                  }
+                : {
+                    method: "POST",
+                    headers: {
+                      Accept: "application/json",
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ path }),
+                    keepalive: true,
+                  }
+            );
+
+            if (!response.ok) return;
+
+            const stats = await response.json();
+            updateStats(stats);
+
+            if (!alreadyCounted) {
+              try {
+                window.sessionStorage.setItem(storageKey, "1");
+              } catch {}
+            }
+          } catch {}
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", loadStats, { once: true });
+        } else {
+          loadStats();
+        }
+      })();
+    </script>
+
   </body>
 </html>
