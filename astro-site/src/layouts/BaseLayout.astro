@@ -12,6 +12,13 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const canonicalPath = currentPath.endsWith("/") ? currentPath : `${currentPath}/`;
+const canonicalURL = new URL(canonicalPath, Astro.site);
+const siteVerifications = [
+  { name: "google-site-verification", content: import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() },
+  { name: "msvalidate.01", content: import.meta.env.PUBLIC_BING_SITE_VERIFICATION?.trim() },
+  { name: "baidu-site-verification", content: import.meta.env.PUBLIC_BAIDU_SITE_VERIFICATION?.trim() },
+].filter(({ content }) => content);
 ---
 
 <html lang="zh-CN">
@@ -19,6 +26,8 @@ const currentPath = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+    {siteVerifications.map(({ name, content }) => <meta name={name} content={content} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
   </head>

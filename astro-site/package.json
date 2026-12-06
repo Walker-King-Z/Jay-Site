@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "prepare:indexing": "npm run build && node scripts/prepare-indexing.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
