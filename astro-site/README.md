@@ -60,6 +60,12 @@ Cloudflare Pages Function backed by D1.
 The endpoint counts only `labj.dev`, `www.labj.dev`, and localhost. Preview
 deployments can read stats but do not increment them.
 
+## 搜索引擎收录准备
+
+执行 `npm run prepare:indexing` 可构建站点、检查 robots 与 canonical，并生成待提交 URL 清单；不会发送收录请求。
+
+Google、Bing 和百度的站点验证变量见 `.env.example`，完整流程及 Cloudflare 百度抓取规则注意事项见 [收录准备指南](docs/search-indexing.md)。
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
